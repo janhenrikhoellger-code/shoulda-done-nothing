@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoulda Done Nothing</title>
+<meta name="claude:search" content="A parody web tool for Solana memecoin traders: paste a wallet address and get a shareable card showing how much SOL trading cost compared with doing nothing in 2026. Dark charcoal page with large bold type and a red loss figure. Similar to a wallet roast or year-in-review recap card.">
+<meta name="description" content="How much SOL did doing something cost you in 2026? Paste a wallet, get your card.">
+<style>
+  @font-face { font-family:"Space Grotesk"; font-weight:500; font-display:swap; src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family:"Space Grotesk"; font-weight:700; font-display:swap; src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family:"JetBrains Mono"; font-weight:500; font-display:swap; src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
+  :root { --bg:#14130f; --fg:#e8e2d4; --mute:#9c968a; --red:#ff5a3c; --line:#2b2924; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Space Grotesk", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: clamp(40px, 8vw, 72px); line-height: .95; margin: 0 0 18px; letter-spacing: -0.02em; }
+  .sub { color: var(--mute); font-size: 20px; margin: 0 0 36px; max-width: 34ch; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  input { flex: 1 1 320px; background:#1c1b16; border:1px solid var(--line); color:var(--fg); padding:16px 18px;
+          font: 500 16px "JetBrains Mono", ui-monospace, monospace; border-radius: 10px; }
+  input:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+  button { font: 700 17px "Space Grotesk", system-ui, sans-serif; padding: 16px 22px; border-radius: 10px; border: 0; cursor: pointer; }
+  .primary { background: var(--fg); color: var(--bg); }
+  .ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+  button:disabled { opacity: .5; cursor: wait; }
+  #status { min-height: 24px; color: var(--mute); margin: 14px 0 0; font-family: "JetBrains Mono", monospace; font-size: 14px; }
+  .trust { color: var(--mute); font-size: 14px; margin-top: 10px; }
+  #result { margin-top: 44px; }
+  canvas { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display:block; }
+  #note { color: var(--mute); font-size: 14px; margin: 12px 0 18px; }
+  footer { margin-top: 64px; color: #6f6a60; font-size: 13px; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 18px; }
+  .linkbtn { background:none; border:0; color:var(--fg); text-decoration: underline; padding:0; font: inherit; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shoulda<br>done nothing.</h1>
+  <p class="sub">How much SOL did doing something cost you in 2026?</p>
+
+  <div class="row">
+    <input id="wallet" placeholder="Paste a Solana wallet address" autocomplete="off" spellcheck="false" aria-label="Solana wallet address">
+    <button id="go" class="primary">Show me</button>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="trust">Read-only. No wallet connect, nothing to sign. Or <button id="demo" class="linkbtn">see an example</button>.</p>
+
+  <section id="result" hidden>
+    <canvas id="card" width="1200" height="675" aria-label="Your Shoulda Done Nothing card"></canvas>
+    <p id="note"></p>
+    <div class="row">
+      <button id="share" class="primary">Post it</button>
+      <button id="save" class="ghost">Save image</button>
+    </div>
+  </section>
+
+  <footer>
+    How it works: we read your public 2026 Solana transactions, find swaps on pump.fun, PumpSwap, Jupiter, Raydium, Orca,
+    Meteora and Moonshot, and match every sale against your earlier buys of that coin (first in, first out).
+    SOL in = what the sold tokens cost you, SOL out = what you got back, fees included. Coins you never sold,
+    tokens bought before 2026 and token-to-token swaps are left out. One wallet only, so bot wallets count separately.
+    It's an estimate and a joke, not your tax report and not financial advice.
+  </footer>
+</main>
+<script>
+/*CALC*/
+/*APP*/
+</script>
+</body>
+</html>
