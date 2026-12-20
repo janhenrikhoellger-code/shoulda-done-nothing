@@ -250,7 +250,8 @@ if (typeof module !== "undefined") {
 // RPC_URL: a Solana RPC endpoint. For Helius: https://mainnet.helius-rpc.com/?api-key=KEY
 // Lock the key to your domain in the Helius dashboard (allowed origins), because it is visible in the page.
 const CONFIG = {
-  RPC_URL: "", // set at deploy
+  // Public endpoint so the site works now. For launch traffic switch to your own Helius URL.
+  RPC_URL: "https://solana-rpc.publicnode.com",
   CARD_DOMAIN: "", // short domain printed on the card, e.g. "shouldadonenothing.xyz"; empty = none
   TICKER: "", // e.g. "$SHOULDA" once the coin is live; empty = not shown
   YEAR_START: 1767225600, // 2026-01-01 00:00:00 UTC

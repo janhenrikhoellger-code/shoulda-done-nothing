@@ -3,6 +3,8 @@
 Static site: paste a Solana wallet, get a card with "the cost of doing something" in 2026.
 
 ## Go live
+The site already works with a free public Solana endpoint (publicnode). Before pushing traffic to it, switch to your own Helius key:
+
 1. Free Helius account → copy the RPC URL (`https://mainnet.helius-rpc.com/?api-key=...`).
 2. In the Helius dashboard, restrict the key to your domain (allowed origins). The key is visible in the page source.
 3. In `index.html`, set `CONFIG.RPC_URL`, `CONFIG.CARD_DOMAIN` (your domain) and later `CONFIG.TICKER`.
