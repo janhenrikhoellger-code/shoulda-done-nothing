@@ -57,7 +57,7 @@ async function fetchFast(wallet, onProgress) {
   let token, earliest = null, capped = false;
   try {
     while (true) {
-      const opts = { transactionDetails: "full", encoding: "jsonParsed", maxSupportedTransactionVersion: 0,
+      const opts = { transactionDetails: "full", encoding: "jsonParsed", maxSupportedTransactionVersion: 1,
         sortOrder: "desc", limit: 1000, filters: { blockTime: { gte: CONFIG.YEAR_START }, status: "succeeded" } };
       if (token) opts.paginationToken = token;
       const res = await rpc("getTransactionsForAddress", [wallet, opts]);
@@ -82,7 +82,7 @@ async function fetchTxs(sigs, onProgress) {
     while (i < sigs.length) {
       const sig = sigs[i++];
       try {
-        const tx = await rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]);
+        const tx = await rpc("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1 }]);
         if (tx) out.push(tx);
       } catch (e) { /* skip single failures */ }
       done++;
