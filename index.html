@@ -60,6 +60,7 @@
     SOL in = what the sold tokens cost you, SOL out = what you got back, fees included. Coins you never sold,
     tokens bought before 2026 and token-to-token swaps are left out. One wallet only, so bot wallets count separately.
     It's an estimate and a joke, not your tax report and not financial advice.
+    <br><br>Post your card and tag <a href="https://x.com/ShouldaNothing" style="color:var(--fg)">@ShouldaNothing</a> · <a href="https://t.me/shouldadonenothing" style="color:var(--fg)">Telegram</a>
   </footer>
 </main>
 <script>
@@ -424,7 +425,7 @@ function siteUrl() {
 
 function shareText(r) {
   if (r.matchedCoins === 0) return `I haven't sold a single coin in 2026. Technically I did nothing. Check yours: ${siteUrl()}`;
-  if (r.cost < 0) return `Doing nothing would have beaten me by ${Math.abs(r.cost).toFixed(2)} SOL in 2026. How much did doing something cost you? ${siteUrl()}`;
+  if (r.cost < 0) return `Doing nothing would have beaten me by ${Math.abs(r.cost).toFixed(2)} SOL in 2026. How much did doing something cost you? ${siteUrl()} @ShouldaNothing`;
   return `I actually beat doing nothing in 2026 (+${r.cost.toFixed(2)} SOL). Probably luck. Check yours: ${siteUrl()}`;
 }
 

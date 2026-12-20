@@ -176,7 +176,7 @@ function siteUrl() {
 
 function shareText(r) {
   if (r.matchedCoins === 0) return `I haven't sold a single coin in 2026. Technically I did nothing. Check yours: ${siteUrl()}`;
-  if (r.cost < 0) return `Doing nothing would have beaten me by ${Math.abs(r.cost).toFixed(2)} SOL in 2026. How much did doing something cost you? ${siteUrl()}`;
+  if (r.cost < 0) return `Doing nothing would have beaten me by ${Math.abs(r.cost).toFixed(2)} SOL in 2026. How much did doing something cost you? ${siteUrl()} @ShouldaNothing`;
   return `I actually beat doing nothing in 2026 (+${r.cost.toFixed(2)} SOL). Probably luck. Check yours: ${siteUrl()}`;
 }
 
