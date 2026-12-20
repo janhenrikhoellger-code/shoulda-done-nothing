@@ -3,7 +3,7 @@
 // Lock the key to your domain in the Helius dashboard (allowed origins), because it is visible in the page.
 const CONFIG = {
   RPC_URL: "", // set at deploy
-  SITE: "janhenrikhoellger-code.github.io/shoulda-done-nothing", // shown on the card; set to the real domain
+  CARD_DOMAIN: "", // short domain printed on the card, e.g. "shouldadonenothing.xyz"; empty = none
   TICKER: "", // e.g. "$SHOULDA" once the coin is live; empty = not shown
   YEAR_START: 1767225600, // 2026-01-01 00:00:00 UTC
   MAX_TX: 800,        // free RPC path: one request per transaction
@@ -143,7 +143,7 @@ async function drawCard(r, wallet) {
 
   ctx.font = '500 18px "JetBrains Mono", ui-monospace, monospace';
   ctx.fillStyle = "#6f6a60";
-  const left = [CONFIG.SITE, CONFIG.TICKER, wallet ? "" : "example"].filter(Boolean).join("  ·  ");
+  const left = [CONFIG.CARD_DOMAIN, CONFIG.TICKER, wallet ? "" : "example"].filter(Boolean).join("  ·  ");
   ctx.fillText(left, pad, H - 48);
   ctx.textAlign = "right";
   ctx.fillText("completed SOL trades only · parody, not advice", W - pad, H - 48);
@@ -169,10 +169,14 @@ function drawCouch(ctx, x, y, w) {
   ctx.textAlign = "left";
 }
 
+function siteUrl() {
+  return CONFIG.CARD_DOMAIN ? `https://${CONFIG.CARD_DOMAIN}` : location.origin + location.pathname;
+}
+
 function shareText(r) {
-  if (r.matchedCoins === 0) return `I haven't sold a single coin in 2026. Technically I did nothing. Check yours: https://${CONFIG.SITE}`;
-  if (r.cost < 0) return `Doing nothing would have beaten me by ${Math.abs(r.cost).toFixed(2)} SOL in 2026. How much did doing something cost you? https://${CONFIG.SITE}`;
-  return `I actually beat doing nothing in 2026 (+${r.cost.toFixed(2)} SOL). Probably luck. Check yours: https://${CONFIG.SITE}`;
+  if (r.matchedCoins === 0) return `I haven't sold a single coin in 2026. Technically I did nothing. Check yours: ${siteUrl()}`;
+  if (r.cost < 0) return `Doing nothing would have beaten me by ${Math.abs(r.cost).toFixed(2)} SOL in 2026. How much did doing something cost you? ${siteUrl()}`;
+  return `I actually beat doing nothing in 2026 (+${r.cost.toFixed(2)} SOL). Probably luck. Check yours: ${siteUrl()}`;
 }
 
 let current = null;

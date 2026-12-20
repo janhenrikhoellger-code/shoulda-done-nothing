@@ -5,7 +5,7 @@ Static site: paste a Solana wallet, get a card with "the cost of doing something
 ## Go live
 1. Free Helius account → copy the RPC URL (`https://mainnet.helius-rpc.com/?api-key=...`).
 2. In the Helius dashboard, restrict the key to your domain (allowed origins). The key is visible in the page source.
-3. In `index.html`, set `CONFIG.RPC_URL`, `CONFIG.SITE` (your domain) and later `CONFIG.TICKER`.
+3. In `index.html`, set `CONFIG.RPC_URL`, `CONFIG.CARD_DOMAIN` (your domain) and later `CONFIG.TICKER`.
 4. Upload `index.html` and `fonts/` to a GitHub repo and turn on GitHub Pages, or use any static host.
 
 ## How the number works
