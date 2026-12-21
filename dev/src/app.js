@@ -4,7 +4,7 @@
 const CONFIG = {
   // Public endpoint so the site works now. For launch traffic switch to your own Helius URL.
   RPC_URL: "https://solana-rpc.publicnode.com",
-  CARD_DOMAIN: "", // short domain printed on the card, e.g. "shouldadonenothing.xyz"; empty = none
+  CARD_DOMAIN: "shouldadonenothing.com", // short domain printed on the card, e.g. "shouldadonenothing.xyz"; empty = none
   TICKER: "", // e.g. "$SHOULDA" once the coin is live; empty = not shown
   YEAR_START: 1767225600, // 2026-01-01 00:00:00 UTC
   MAX_TX: 800,        // free RPC path: one request per transaction
